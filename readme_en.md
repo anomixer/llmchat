@@ -83,22 +83,21 @@ Copy `.env.example` to `.env` and update configuration parameters:
 - **LLM Settings**: `LLM_PROVIDER` (e.g., `ollama`, `openai`, `gemini`), `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`.
 - **SMTP Settings**: Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` to enable registration.
 
-- Refer to [.env.example](file:///.env.example) for detailed environment variable usage.
+- Refer to [.env.example](.env.example) for detailed environment variable usage.
 
 ## 📝 Important Notes
 
 1. **Privacy**: All user data and chat history are saved locally (`server/data/`), never uploaded to the cloud.
 2. **First Admin Auto-Activation**: The first user to register becomes the administrator instantly and bypasses email verification.
 3. **SMTP registration lock**: If SMTP settings are missing, registration is disabled (only Admin can create users).
-4. **OAuth token storage**: The current OAuth session bindings are stored in backend memory and will be cleared after server restart unless later migrated to persistent storage.
+4. **OAuth token storage**: GitHub Copilot token exchange results and OAuth bindings are stored in backend memory and cleared after server restart; consider persistent storage for production.
 5. **Hardware**: Running local LLM requires significant RAM (8GB+ recommended).
 6. **Backup**: Backup the `server/data/` directory to restore user history on a new server.
 7. **Streaming Reliability**: The backend monitors response termination events (`res.on('close')`) to safely cancel streaming generation, preventing resource leaks when users navigate away.
 
 ## 📂 Documents
 
-- 🎯 [API Specification](api.md): Detailed backend REST/SSE endpoint specs.
-- 🔄 [Changelog](CHANGELOG.md): History of version updates.
+- 🎯 [AGENTS.md](AGENTS.md): The single developer/agent reference file — backend API specs, troubleshooting knowledge, and the full changelog all live here.
 
 ---
 

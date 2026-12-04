@@ -1,6 +1,6 @@
 {
     "name": "local-llm-chat",
-    "version": "260820",
+    "version": "261204",
     "description": "Local LLM Chat Application with React frontend and Node.js backend",
     "type": "module",
     "scripts": {
